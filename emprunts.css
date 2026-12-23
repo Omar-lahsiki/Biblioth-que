@@ -1,0 +1,464 @@
+
+
+/* 1. INITIALISATION */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    color: #333;
+    background: #f4f5f9;
+}
+
+/* 2. IMAGE DE FOND */
+
+.dashboard-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 3. BARRE LATERALE */
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    padding: 28px 18px;
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    background: rgba(23, 43, 77, 0.96);
+    color: white;
+
+    position: relative;
+    z-index: 2;
+
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.2);
+    animation: entreeSidebar 0.8s ease both;
+}
+
+.sidebar h2 {
+    margin-bottom: 45px;
+    font-size: 24px;
+    color: #f5d48b;
+    text-align: center;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+/* LIENS DU MENU */
+
+.sidebar nav a,
+.sidebar-bottom a {
+    display: block;
+    padding: 15px;
+    margin-bottom: 9px;
+
+    color: #e8eaf0;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active,
+.sidebar-bottom a:hover {
+    background: #c49b5c;
+    color: #172b4d;
+    transform: translateX(5px);
+}
+
+.sidebar nav a.active {
+    font-weight: bold;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* 4. CONTENU PRINCIPAL */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+
+    position: relative;
+    z-index: 1;
+    background: transparent;
+
+    animation: apparitionContenu 0.9s ease both;
+}
+
+/* 5. EN-TETE */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
+    padding: 22px 25px;
+
+    background: rgba(255, 255, 255, 0.93);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    color: #172b4d;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.admin {
+    padding: 12px 20px;
+    background: #172b4d;
+    border-radius: 25px;
+
+    color: #f5d48b;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.admin:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #172b4d30;
+}
+
+/* 6. PANNEAUX */
+
+.panel {
+    padding: 28px;
+    margin-bottom: 25px;
+
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+
+    animation: apparitionCarte 0.8s ease both;
+    transition: 0.3s;
+}
+
+.panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.panel h2 {
+    color: #172b4d;
+    font-size: 20px;
+    margin-bottom: 23px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f0e5d2;
+}
+
+/* 7. FORMULAIRES */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    font-weight: bold;
+    color: #39465a;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+
+    background: #fafafa;
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #c49b5c;
+    background: white;
+    box-shadow: 0 0 0 3px #c49b5c25;
+    transform: translateY(-2px);
+}
+
+/* 8. BOUTONS */
+
+.btn,
+.btn-secondary {
+    padding: 13px 20px;
+    margin-top: 22px;
+
+    border: none;
+    border-radius: 9px;
+
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.btn {
+    background: linear-gradient(to right, #c49b5c, #e1c48c);
+    color: #172b4d;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px #c49b5c50;
+}
+
+.btn-secondary {
+    background: #e9edf2;
+    color: #39465a;
+    margin-left: 8px;
+}
+
+.btn-secondary:hover {
+    background: #d9e0e9;
+    transform: translateY(-3px);
+}
+
+/* 9. BARRE DE RECHERCHE */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.toolbar h2 {
+    margin-bottom: 15px;
+}
+
+.toolbar input {
+    min-width: 230px;
+    padding: 12px 15px;
+
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+
+    background: #fafafa;
+    transition: 0.3s;
+}
+
+.toolbar input:focus {
+    background: white;
+    border-color: #c49b5c;
+    box-shadow: 0 0 0 3px #c49b5c25;
+}
+
+/* 10. TABLEAUX */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    background: #172b4d;
+    color: #f5d48b;
+    font-weight: 600;
+}
+
+td {
+    color: #485365;
+}
+
+tbody tr {
+    transition: 0.3s;
+}
+
+tbody tr:hover {
+    background: #f7f3eb;
+}
+
+/* 11. STATUTS */
+
+.status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status:not(.warning):not(.danger) {
+    background: #edf5ed;
+    color: #397247;
+}
+
+.status.warning {
+    background: #fff4df;
+    color: #9b6a1c;
+}
+
+.status.danger {
+    background: #fdeaea;
+    color: #b43e3e;
+}
+
+/* 12. BOUTONS D'ACTION */
+
+.action-btn {
+    padding: 8px 13px;
+
+    background: #e9edf2;
+    color: #172b4d;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    background: #c49b5c;
+    transform: scale(1.06);
+}
+
+/* 13. ANIMATIONS */
+
+@keyframes entreeSidebar {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes apparitionContenu {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes apparitionCarte {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 14. RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .sidebar-bottom {
+        margin-top: 10px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* 15. ACCESSIBILITE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

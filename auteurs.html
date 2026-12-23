@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest - Auteurs</title>
+    <link rel="stylesheet" href="auteurs.css">
+</head>
+<body>
+  <img src="c:\Users\ADMIN\Downloads\BookNest Library Banner (1).png"
+     class="dashboard-background"
+     alt="Arrière-plan BookNest">  
+
+<aside class="sidebar">
+    <h2>▤ BookNest</h2>
+    <nav>
+        <a class="active" href="dashboard.html">Dashboard</a>
+        
+        <a href="categories.html">Catégories</a>
+        <a href="adherents.html">Adhérents</a>
+        <a href="livres.html">Livres</a>
+        <a href="auteurs.html">Auteurs</a>
+        <a href="emprunts.html">Emprunts</a>
+    </nav>
+    <div class="sidebar-bottom"><a href="index.html">Déconnexion</a></div>
+</aside>
+
+<main class="main-content">
+
+<header>
+    <div>
+        <h1>Gestion des auteurs</h1>
+        <p>Consultez et gérez les auteurs de vos livres.</p>
+    </div>
+    <div class="admin">Administrateur</div>
+</header>
+
+<section class="panel">
+    <h2>Ajouter un auteur</h2>
+
+    <form id="auteurForm">
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="nomAuteur">Nom</label>
+                <input type="text" id="nomAuteur" placeholder="Nom de l'auteur" required>
+            </div>
+
+            <div class="form-group">
+                <label for="prenomAuteur">Prénom</label>
+                <input type="text" id="prenomAuteur" placeholder="Prénom de l'auteur" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nationalite">Nationalité</label>
+                <input type="text" id="nationalite" placeholder="Nationalité">
+            </div>
+
+            <div class="form-group">
+                <label for="naissance">Date de naissance</label>
+                <input type="date" id="naissance">
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn">Ajouter l'auteur</button>
+        <button type="reset" class="btn-secondary">Effacer</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="toolbar">
+        <h2>Liste des auteurs</h2>
+        <input type="search" placeholder="Rechercher un auteur...">
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Nationalité</th>
+                    <th>Date de naissance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>A001</td>
+                    <td>Saint-Exupéry</td>
+                    <td>Antoine</td>
+                    <td>Française</td>
+                    <td>29/06/1900</td>
+                    <td><button class="action-btn">Modifier</button></td>
+                </tr>
+                <tr>
+                    <td>A002</td>
+                    <td>Hugo</td>
+                    <td>Victor</td>
+                    <td>Française</td>
+                    <td>26/02/1802</td>
+                    <td><button class="action-btn">Modifier</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+</body>
+</html>
