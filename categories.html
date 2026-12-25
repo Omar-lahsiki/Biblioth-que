@@ -1,101 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BookNest - Catégories</title>
+
     <link rel="stylesheet" href="categories.css">
+
+    <script src="langue.js" defer></script>
+    <script src="categories.js" defer></script>
+     <script src="theme.js" defer></script>
 </head>
+
 <body>
-    <img src="c:\Users\ADMIN\Downloads\BookNest Library Banner (1).png" class="dashboard-background"
-     alt="Arrière-plan BookNest">
 
-<aside class="sidebar">
-    <h2>▤ BookNest</h2>
-    <nav>
-         <a href="dashboard.html">Dashboard</a>
-       <a href="categories.html">Catégories</a>
-        <a href="adherents.html">Adhérents</a>
-        <a href="livres.html">Livres</a>
-        <a href="auteurs.html">Auteurs</a>
-        <a href="emprunts.html">Emprunts</a>
-    </nav>
-    <div class="sidebar-bottom"><a href="index.html">Déconnexion</a></div>
-</aside>
+    <!-- Sélecteur de langue -->
+    <select id="selectLangue" class="select-langue">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ar">🇲🇦 العربية</option>
+    </select>
 
-<main class="main-content">
+    <img src="c:\Users\ADMIN\Downloads\BookNest Library Banner (1).png"
+         class="dashboard-background"
+         alt="Arrière-plan BookNest">
 
-<header>
-    <div>
-        <h1>Gestion des catégories</h1>
-        <p>Classez les livres par type et par thème.</p>
-    </div>
-    <div class="admin">Administrateur</div>
-</header>
+    <!-- Menu latéral -->
+    <aside class="sidebar">
 
-<section class="panel">
-    <h2>Ajouter une catégorie</h2>
+        <h2>▤ BookNest</h2>
 
-    <form id="categorieForm">
-        <div class="form-grid">
+        <nav>
+            <a href="dashboard.html" data-texte="dashboard">Dashboard</a>
 
-            <div class="form-group">
-                <label for="nomCategorie">Nom de la catégorie</label>
-                <input type="text" id="nomCategorie" placeholder="Ex : Roman" required>
-            </div>
+            <a href="categories.html" data-texte="categories">Catégories</a>
 
-            <div class="form-group">
-                <label for="description">Description</label>
-                <input type="text" id="description" placeholder="Description de la catégorie">
-            </div>
+            <a href="adherents.html" data-texte="adherents">Adhérents</a>
 
+            <a href="livres.html" data-texte="livres">Livres</a>
+
+            <a href="auteurs.html" data-texte="auteurs">Auteurs</a>
+
+            <a href="emprunts.html" data-texte="emprunts">Emprunts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" data-texte="deconnexion">Déconnexion</a>
         </div>
 
-        <button type="submit" class="btn">Ajouter la catégorie</button>
-        <button type="reset" class="btn-secondary">Effacer</button>
-    </form>
-</section>
+    </aside>
 
-<section class="panel">
-    <div class="toolbar">
-        <h2>Liste des catégories</h2>
-        <input type="search" placeholder="Rechercher une catégorie...">
-    </div>
+    <!-- Contenu principal -->
+    <main class="main-content">
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nom</th>
-                    <th>Description</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>C001</td>
-                    <td>Roman</td>
-                    <td>Œuvres de fiction en prose.</td>
-                    <td><button class="action-btn">Modifier</button></td>
-                </tr>
-                <tr>
-                    <td>C002</td>
-                    <td>Science-fiction</td>
-                    <td>Histoires imaginaires et futuristes.</td>
-                    <td><button class="action-btn">Modifier</button></td>
-                </tr>
-                <tr>
-                    <td>C003</td>
-                    <td>Histoire</td>
-                    <td>Ouvrages historiques.</td>
-                    <td><button class="action-btn">Modifier</button></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
+        <header>
 
-</main>
-</body>
-</html>
+            <div>
+                <h1 data-texte="gestionCategories">
+                    Gestion des catégories
+                </h1>
+
+                <p data-texte="descriptionCategories">
+                    Classez les livres par type et par thème.
+                </p>
+            </div>
+
+            <div class="admin" data-texte="administrateur">
+                Administrateur
+            </div>
+
+        </header>
+
+        <!-- Formulaire d'ajout -->
+        <section class="panel">
+
+            <h2 data-texte="ajouterCategorie">
+                Ajouter une catégorie
+            </h2>
+
+            <form id="categorieForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="nomCategorie" data-texte="nomCategorie">
+                            Nom de la catégorie
+                        </label>
+
+                        <input type="text"
+                               id="nomCategorie"
+                               data-placeholder="exempleCategorie"
+                               placeholder="Ex : Roman"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="description" data-texte="description">
+                            Description
+                        </label>
+
+                        <input type="text"
+                               id="description"
+                               data-placeholder="descriptionCategorie"
+                               placeholder="Description de la catégorie">
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn" data-texte="ajouterCategorie">
+                    Ajouter la catégorie
+                </button>
+
+                <button type="reset" class="btn-secondary" data-texte="effacer">
+                    Effacer
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Liste des catégories -->
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <h2 data-texte="listeCategories">
+                    Liste des catégories
+                </h2>
+
+                <input type="search"
+                       data-placeholder="rechercherCategorie"
+                       placeholder="Rechercher une catégorie...">
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th data-texte="nom">Nom</th>
+                            <th data-texte="description">Description</th>
+                            <th data-texte="actions">Actions</th>
+                        </tr>
+                    </thead>

@@ -3,130 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BookNest - Emprunts</title>
+
     <link rel="stylesheet" href="emprunts.css">
+
+    <script src="langue.js" defer></script>
+    <script src="emprunts.js" defer></script>
+     <script src="theme.js" defer></script>
 </head>
+
 <body>
+
+    <!-- Sélecteur de langue -->
+    <select id="selectLangue" class="select-langue">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ar">🇲🇦 العربية</option>
+    </select>
+
     <img src="c:\Users\ADMIN\Downloads\BookNest Library Banner (1).png"
-     class="dashboard-background"
-     alt="Arrière-plan BookNest">
+         class="dashboard-background"
+         alt="Arrière-plan BookNest">
 
-<aside class="sidebar">
-    <h2>▤ BookNest</h2>
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="livres.html">Livres</a>
-        <a href="auteurs.html">Auteurs</a>
-        <a href="categories.html">Catégories</a>
-        <a href="adherents.html">Adhérents</a>
-        <a class="active" href="emprunts.html">Emprunts</a>
-    </nav>
-    <div class="sidebar-bottom"><a href="index.html">Déconnexion</a></div>
-</aside>
+    <!-- Menu latéral -->
+    <aside class="sidebar">
 
-<main class="main-content">
+        <h2>▤ BookNest</h2>
 
-<header>
-    <div>
-        <h1>Gestion des emprunts</h1>
-        <p>Suivez les emprunts et les retours de livres.</p>
-    </div>
-    <div class="admin">Administrateur</div>
-</header>
+        <nav>
+            <a href="dashboard.html" data-texte="dashboard">Dashboard</a>
+            <a href="livres.html" data-texte="livres">Livres</a>
+            <a href="auteurs.html" data-texte="auteurs">Auteurs</a>
+            <a href="categories.html" data-texte="categories">Catégories</a>
+            <a href="adherents.html" data-texte="adherents">Adhérents</a>
+            <a class="active" href="emprunts.html" data-texte="emprunts">Emprunts</a>
+        </nav>
 
-<section class="panel">
-    <h2>Enregistrer un emprunt</h2>
-
-    <form id="empruntForm">
-        <div class="form-grid">
-
-            <div class="form-group">
-                <label for="livreEmprunt">Livre</label>
-                <select id="livreEmprunt" required>
-                    <option value="">Choisir un livre</option>
-                    <option>Le Petit Prince</option>
-                    <option>Les Misérables</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="adherentEmprunt">Adhérent</label>
-                <select id="adherentEmprunt" required>
-                    <option value="">Choisir un adhérent</option>
-                    <option>Sarah Martin</option>
-                    <option>Youssef Benali</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="dateEmprunt">Date d'emprunt</label>
-                <input type="date" id="dateEmprunt" required>
-            </div>
-
-            <div class="form-group">
-                <label for="dateRetour">Date de retour prévue</label>
-                <input type="date" id="dateRetour" required>
-            </div>
-
-            <div class="form-group">
-                <label for="statutEmprunt">Statut</label>
-                <select id="statutEmprunt">
-                    <option>En cours</option>
-                    <option>Retourné</option>
-                    <option>En retard</option>
-                </select>
-            </div>
-
+        <div class="sidebar-bottom">
+            <a href="index.html" data-texte="deconnexion">Déconnexion</a>
         </div>
 
-        <button type="submit" class="btn">Enregistrer l'emprunt</button>
-        <button type="reset" class="btn-secondary">Effacer</button>
-    </form>
-</section>
+    </aside>
 
-<section class="panel">
-    <div class="toolbar">
-        <h2>Liste des emprunts</h2>
-        <input type="search" placeholder="Rechercher un emprunt...">
-    </div>
+    <!-- Contenu principal -->
+    <main class="main-content">
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Livre</th>
-                    <th>Adhérent</th>
-                    <th>Date d'emprunt</th>
-                    <th>Retour prévu</th>
-                    <th>Statut</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>E001</td>
-                    <td>Le Petit Prince</td>
-                    <td>Sarah Martin</td>
-                    <td>10/12/2026</td>
-                    <td>24/12/2026</td>
-                    <td><span class="status warning">En cours</span></td>
-                    <td><button class="action-btn">Modifier</button></td>
-                </tr>
-                <tr>
-                    <td>E002</td>
-                    <td>Les Misérables</td>
-                    <td>Youssef Benali</td>
-                    <td>01/12/2026</td>
-                    <td>15/12/2026</td>
-                    <td><span class="status danger">En retard</span></td>
-                    <td><button class="action-btn">Modifier</button></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
+        <header>
+            <div>
+                <h1 data-texte="gestionEmprunts">
+                    Gestion des emprunts
+                </h1>
 
-</main>
-</body>
-</html>
+                <p data-texte="descriptionEmprunts">
+                    Suivez les emprunts et les retours de livres.
+                </p>
+            </div>
+
+            <div class="admin" data-texte="administrateur">
+                Administrateur
+            </div>
+        </header>
+
+        <!-- Formulaire d'emprunt -->
+        <section class="panel">
+
+            <h2 data-texte="enregistrerEmprunt">
+                Enregistrer un emprunt
+            </h2>
+
+            <form id="empruntForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="livreEmprunt" data-texte="livre">
+                            Livre
+                        </label>
+
+                        <select id="livreEmprunt" required>
+                            <option value="" data-texte="choisirLivre">
+                                Choisir un livre
+                            </option>
+                            <option>Le Petit Prince</option>
+                            <option>Les Misérables</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="adherentEmprunt" data-texte="adherent">
+                            Adhérent
+                        </label>
+
+                        <select id="adherentEmprunt" required>
+                            <option value="" data-texte="choisirAdherent">
+                                Choisir un adhérent
+                            </option>
+                            <option>Sarah Martin</option>
+                            <option>Youssef Benali</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="dateEmprunt" data-texte="dateEmprunt">
+                            Date d'emprunt
+                        </label>
+
+                        <input type="date" id="dateEmprunt" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="dateRetour" data-texte="dateRetour">
+                            Date de retour prévue
+                        </label>
+
+                        <input type="date" id="dateRetour" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="statutEmprunt" data-texte="statut">
+                            Statut
+                        </label>
+
+                        <select id="statutEmprunt">
+                            <option data-texte="enCours">En cours</option>
+                            <option data-texte="retourne">Retourné</option>
+                            <option data-texte="enRetard">En retard</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn" data-texte="enregistrerEmprunt">
+                    Enregistrer l'emprunt
+                </button>
+
+                <button type="reset" class="btn-secondary" data-texte="effacer">
+                    Effacer
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Liste des emprunts -->
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <h2 data-texte="listeEmprunts">
+                    Liste des emprunts
+                </h2>
+
+                <input type="search"
+                       data-placeholder="rechercherEmprunt"
+                       placeholder="Rechercher un emprunt...">
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th data-texte="livre">Livre</th>
+                            <th data-texte="adherent">Adhérent</th>
+                            <th data-texte="dateEmprunt">Date d'emprunt</th>
+                            <th data-texte="retourPrevu">Retour prévu</th>
+                            <th data-texte="statut">Statut</th>
+                            <th data-texte="actions">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>E001</td>
+                            <td>Le Petit Prince</td>
+                            <td>Sarah Martin</td>
+                            <td>10/12/2026</td>
+                            <td>24/12/2026</td>
+                            <td>
+                                <span class="status warning" data-texte="enCours">
+                                    En cours
+                                </span>
+                            </td>
+                            <td>
+                                <button class="action-btn" data-texte="modifier">
+                                    Modifier
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>E002</td>
+                            <td>Les Misérables</td>
+                            <td>Youssef Benali</td>
+                            <td>01/12/2026</td>
+                            <td>15/12/2026</td>
+                            <td>
+                                <span class="status danger" data-texte="enRetard">
+                                    En retard
+                                </span>
+                            </td>
+                            <td>
+                                <button class="action-btn" data-texte="modifier">
+                                    Modifier
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div

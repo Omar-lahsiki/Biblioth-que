@@ -1,5 +1,6 @@
-
-/* 1. PARAMETRES GENERAUX */
+/* ============================= */
+/* 1. INITIALISATION             */
+/* ============================= */
 
 * {
     margin: 0;
@@ -7,144 +8,286 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    min-height: 100%;
     font-family: Arial, sans-serif;
 }
 
-/* 2. IMAGE DE FOND */
+/* ============================= */
+/* 2. IMAGE DE FOND              */
+/* ============================= */
 
 .banniere {
     position: relative;
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 35px 5%;
 }
 
 .banner-image {
+    position: absolute;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    top: 0;
+    left: 0;
+    z-index: 0;
 
-    animation: zoomImage 1.5s ease;
+    animation: zoomImage 1.5s ease-out;
 }
 
-/* Animation de l'image */
+.banniere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 28, 49, 0.20);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Animation zoom */
 
 @keyframes zoomImage {
     from {
         transform: scale(1.1);
         opacity: 0.5;
     }
+
     to {
         transform: scale(1);
         opacity: 1;
     }
 }
 
-/* 3. FORMULAIRE */
+/* ============================= */
+/* 3. FORMULAIRE DE CONNEXION    */
+/* ============================= */
 
 .connexion {
-    position: absolute;
-    top: 50%;
-    left: 8%;
-    transform: translateY(-50%);
+    position: relative;
+    z-index: 2;
 
-    width: 380px;
-    padding: 35px;
+    width: 480px;
+    max-width: 100%;
+    padding: 38px 42px;
 
-    background: rgba(23, 43, 77, 0.88);
-    border: 1px solid white;
-    border-radius: 15px;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    background: rgba(23, 43, 77, 0.93);
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 22px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
 
     color: white;
 
-    animation: apparition 0.9s ease;
+    animation: apparition 0.9s ease forwards;
 }
 
 /* Animation du formulaire */
 
 @keyframes apparition {
     from {
+        transform: translateX(-60px);
         opacity: 0;
-        transform: translate(-60px, -50%);
+        filter: blur(10px);
     }
+
     to {
+        transform: translateX(0);
         opacity: 1;
-        transform: translate(0, -50%);
+        filter: blur(0);
     }
 }
 
-/* 4. TITRE */
+/* ============================= */
+/* 4. TITRE                      */
+/* ============================= */
 
 .connexion h2 {
     text-align: center;
-    font-size: 28px;
-    margin-bottom: 25px;
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #f5d48b;
+
+    animation: apparitionElements 0.8s ease 0.2s both;
 }
 
-/* 5. LABELS */
+.connexion > p:first-of-type {
+    text-align: center;
+    font-size: 16px;
+    color: #d9deea;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+/* ============================= */
+/* 5. SELECTEUR DE LANGUE        */
+/* ============================= */
+
+.select-langue {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    z-index: 1000;
+
+    padding: 11px 16px;
+
+    background: #172b4d;
+    color: white;
+
+    border: 1px solid #f5d48b;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+.select-langue:hover {
+    background: #30476b;
+    transform: translateY(-2px);
+}
+
+.select-langue option {
+    background: white;
+    color: #172b4d;
+}
+
+/* ============================= */
+/* 6. CHAMPS DE SAISIE           */
+/* ============================= */
+
+.connexion form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
 
 .connexion label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     color: #f5d48b;
+    font-size: 15px;
+    font-weight: bold;
 }
-
-/* 6. CHAMPS DE SAISIE */
 
 .connexion input {
     width: 100%;
     padding: 12px;
-    margin-bottom: 20px;
 
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid #ddd;
+    margin-bottom: 13px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
 
     color: white;
     font-size: 15px;
+
     outline: none;
+    transition: 0.3s ease;
+
+    animation: apparitionElements 0.8s ease 0.4s both;
+}
+
+.connexion input::placeholder {
+    color: #bfc7d5;
 }
 
 .connexion input:focus {
-    border-bottom: 2px solid #ff713b;
+    border-color: #f5d48b;
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 0 10px rgba(245, 212, 139, 0.2);
 }
 
-/* 7. BOUTON */
+/* ============================= */
+/* 7. BOUTONS                    */
+/* ============================= */
 
 .btn {
+    display: block;
     width: 100%;
-    padding: 13px;
+    padding: 14px;
+
+    margin-top: 10px;
 
     border: none;
     border-radius: 30px;
 
-    background: linear-gradient(to right, #a94725, #ff713b);
+    background: linear-gradient(
+        to right,
+        #a94725,
+        #ff713b
+    );
 
     color: white;
     font-size: 16px;
     font-weight: bold;
 
     cursor: pointer;
-    transition: 0.3s;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+    animation: apparitionElements 0.8s ease 0.6s both;
 }
 
 .btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(255, 110, 50, 0.7);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(255, 110, 50, 0.5);
 }
 
-/* 8. LIEN INSCRIPTION */
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Espacement des boutons */
+
+#darkMode {
+    margin-bottom: 20px;
+}
+
+#visiteur {
+    margin-top: 14px;
+}
+
+/* ============================= */
+/* 8. LIEN INSCRIPTION           */
+/* ============================= */
+
+.inscription-link {
+    text-align: center;
+    margin-top: 23px;
+    padding-top: 17px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    color: #e1e5ec;
+    font-size: 14px;
+    line-height: 1.6;
+}
 
 .connexion a {
-    display: block;
-    text-align: center;
-    margin-top: 20px;
+    display: inline-block;
+    margin-left: 5px;
 
     color: #f5d48b;
+    font-weight: bold;
     text-decoration: none;
-    transition: 0.3s;
+
+    transition: color 0.3s ease;
 }
 
 .connexion a:hover {
@@ -152,4 +295,204 @@ body {
     text-decoration: underline;
 }
 
+/* ============================= */
+/* 9. MODE SOMBRE                */
+/* ============================= */
 
+body.dark {
+    background: #101827;
+    color: white;
+}
+
+body.dark .connexion {
+    background: rgba(10, 15, 30, 0.96);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark .connexion input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #64748b;
+    color: white;
+}
+
+body.dark .select-langue {
+    background: #101827;
+    color: white;
+}
+
+/* ============================= */
+/* 10. ANIMATION DES ELEMENTS    */
+/* ============================= */
+
+@keyframes apparitionElements {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+        filter: blur(5px);
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* ============================= */
+/* 11. RESPONSIVE                */
+/* ============================= */
+
+@media screen and (max-width: 768px) {
+
+    .banniere {
+        justify-content: center;
+        padding: 25px 15px;
+    }
+
+    .connexion {
+        width: 90%;
+        padding: 28px;
+    }
+
+    .connexion h2 {
+        font-size: 26px;
+    }
+
+    .connexion input {
+        font-size: 14px;
+    }
+
+    .select-langue {
+        top: 12px;
+        right: 12px;
+        padding: 8px 10px;
+    }
+}
+
+/* ============================= */
+/* 12. ACCESSIBILITE             */
+/* ============================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* Mode clair (par défaut) */
+.connexion {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1b2a41;
+}
+
+.connexion h2,
+.connexion label {
+    color: #a94725;
+}
+
+.connexion input {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    color: #1b2a41;
+}
+
+/* Mode sombre */
+[data-theme="dark"] .connexion {
+    background: rgba(23, 43, 77, 0.92);
+    color: white;
+}
+
+[data-theme="dark"] .connexion h2,
+[data-theme="dark"] .connexion label {
+    color: #f5d48b;
+}
+
+[data-theme="dark"] .connexion input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+
+/*
+*/
+body.dark {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+/* Tous les éléments principaux */
+body.dark main,
+body.dark section,
+body.dark .main,
+body.dark .content,
+body.dark .contenu,
+body.dark .dashboard,
+body.dark .container {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+/* Cadres et cartes */
+body.dark .card,
+body.dark .stat-card,
+body.dark .formulaire,
+body.dark .form-container,
+body.dark .table-container,
+body.dark .box,
+body.dark .cadre {
+    background-color: #1e293b !important;
+    color: #f9fafb !important;
+    border-color: #475569 !important;
+}
+
+/* Titres et textes */
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark p,
+body.dark label,
+body.dark span {
+    color: #f9fafb !important;
+}
+
+/* Champs de saisie */
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background-color: #263449 !important;
+    color: white !important;
+    border: 1px solid #64748b !important;
+}
+
+/* Tableaux */
+body.dark table,
+body.dark tr,
+body.dark td {
+    background-color: #1e293b !important;
+    color: #f9fafb !important;
+}
+
+body.dark th {
+    background-color: #0f172a !important;
+    color: white !important;
+}
+
+body.dark td {
+    border-color: #475569 !important;
+}
+
+/* Barre latérale */
+body.dark .sidebar {
+    background-color: #0b1425 !important;
+    color: white !important;
+}
+
+/* Liens */
+body.dark a {
+    color: #f5d48b;
+}

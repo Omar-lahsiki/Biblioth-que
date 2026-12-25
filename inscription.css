@@ -1,356 +1,3 @@
-
-/* 1. INITIALISATION */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-}
-
-/* 2. BANNIERE */
-
-.banniere {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-
-    display: flex;
-    align-items: center;
-
-    padding: 35px 8%;
-}
-
-/* IMAGE DE FOND */
-
-.banner-image {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-
-    object-fit: cover;
-
-    animation: zoomImage 1.5s ease;
-}
-
-/* VOILE SOMBRE */
-
-.banniere::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    background: rgba(15, 28, 49, 0.20);
-}
-
-/* 3. FORMULAIRE */
-
-.inscription {
-    position: relative;
-    z-index: 2;
-
-    width: 370px;
-    padding: 25px 30px;
-
-    background: rgba(23, 43, 77, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 15px;
-
-    color: white;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
-
-    animation: apparitionFormulaire 1s ease;
-}
-
-/* 4. TITRE */
-
-.inscription h2 {
-    text-align: center;
-    font-size: 27px;
-    margin-bottom: 8px;
-    color: #f5d48b;
-}
-
-.inscription p {
-    text-align: center;
-    color: #d9deea;
-    font-size: 13px;
-    margin-bottom: 17px;
-}
-
-/* 5. LABELS */
-
-.inscription label {
-    display: block;
-    font-size: 12px;
-    color: #f5d48b;
-    margin-bottom: 5px;
-}
-
-/* 6. CHAMPS */
-
-.inscription input {
-    width: 100%;
-    padding: 9px 11px;
-    margin-bottom: 12px;
-
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 7px;
-
-    color: white;
-    font-size: 12px;
-    outline: none;
-
-    transition: 0.3s;
-}
-
-.inscription input::placeholder {
-    color: #bfc7d5;
-}
-
-.inscription input:focus {
-    border-color: #f5d48b;
-    background: rgba(255, 255, 255, 0.13);
-}
-
-/* 7. BOUTON */
-
-.btn {
-    width: 100%;
-    padding: 11px;
-    margin-top: 8px;
-
-    border: none;
-    border-radius: 25px;
-
-    background: linear-gradient(to right, #a94725, #ff713b);
-
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 18px rgba(255, 113, 59, 0.7);
-}
-
-/* 8. LIEN CONNEXION */
-
-.login-link {
-    margin-top: 16px;
-    font-size: 12px;
-    color: #e1e5ec;
-    text-align: center;
-}
-
-.login-link a {
-    color: #f5d48b;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.login-link a:hover {
-    color: #ff713b;
-    text-decoration: underline;
-}
-
-/* 1. INITIALISATION */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-}
-
-/* 2. BANNIERE */
-
-.banniere {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-
-    display: flex;
-    align-items: center;
-
-    padding: 35px 8%;
-}
-
-/* IMAGE DE FOND */
-
-.banner-image {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-
-    object-fit: cover;
-
-    animation: zoomImage 1.5s ease;
-}
-
-/* VOILE SOMBRE */
-
-.banniere::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    background: rgba(15, 28, 49, 0.20);
-}
-
-/* 3. FORMULAIRE */
-
-.inscription {
-    position: relative;
-    z-index: 2;
-
-    width: 370px;
-    padding: 25px 30px;
-
-    background: rgba(23, 43, 77, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 15px;
-
-    color: white;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
-
-    animation: apparitionFormulaire 1s ease;
-}
-
-/* 4. TITRE */
-
-.inscription h2 {
-    text-align: center;
-    font-size: 27px;
-    margin-bottom: 8px;
-    color: #f5d48b;
-}
-
-.inscription p {
-    text-align: center;
-    color: #d9deea;
-    font-size: 13px;
-    margin-bottom: 17px;
-}
-
-/* 5. LABELS */
-
-.inscription label {
-    display: block;
-    font-size: 12px;
-    color: #f5d48b;
-    margin-bottom: 5px;
-}
-
-/* 6. CHAMPS */
-
-.inscription input {
-    width: 100%;
-    padding: 9px 11px;
-    margin-bottom: 12px;
-
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 7px;
-
-    color: white;
-    font-size: 12px;
-    outline: none;
-
-    transition: 0.3s;
-}
-
-.inscription input::placeholder {
-    color: #bfc7d5;
-}
-
-.inscription input:focus {
-    border-color: #f5d48b;
-    background: rgba(255, 255, 255, 0.13);
-}
-
-/* 7. BOUTON */
-
-.btn {
-    width: 100%;
-    padding: 11px;
-    margin-top: 8px;
-
-    border: none;
-    border-radius: 25px;
-
-    background: linear-gradient(to right, #a94725, #ff713b);
-
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 18px rgba(255, 113, 59, 0.7);
-}
-
-/* 8. LIEN CONNEXION */
-
-.login-link {
-    margin-top: 16px;
-    font-size: 12px;
-    color: #e1e5ec;
-    text-align: center;
-}
-
-.login-link a {
-    color: #f5d48b;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.login-link a:hover {
-    color: #ff713b;
-    text-decoration: underline;
-}
-
-/* 9. ANIMATIONS */
-
-@keyframes zoomImage {
-    from {
-        transform: scale(1.1);
-        opacity: 0.5;
-    }
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-
 /* 1. INITIALISATION */
 
 * {
@@ -543,4 +190,112 @@ body {
         transform: translateX(0);
     }
 }
+.select-langue {
+    position: absolute;
+    top: 0px;
+    right: 25px;
+    z-index: 1000;
 
+    padding: 10px 16px;
+    background-color: #172b4d;
+    color: white;
+
+    border: 1px solid #f5d48b;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+.select-langue:hover {
+    background-color: #30476b;
+    transform: translateY(-2px);
+}
+
+.select-langue option {
+    background-color: white;
+    color: #172b4d;
+}
+
+
+body.dark {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+/* Tous les éléments principaux */
+body.dark main,
+body.dark section,
+body.dark .main,
+body.dark .content,
+body.dark .contenu,
+body.dark .dashboard,
+body.dark .container {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+/* Cadres et cartes */
+body.dark .card,
+body.dark .stat-card,
+body.dark .formulaire,
+body.dark .form-container,
+body.dark .table-container,
+body.dark .box,
+body.dark .cadre {
+    background-color: #1e293b !important;
+    color: #f9fafb !important;
+    border-color: #475569 !important;
+}
+
+/* Titres et textes */
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark p,
+body.dark label,
+body.dark span {
+    color: #f9fafb !important;
+}
+
+/* Champs de saisie */
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background-color: #263449 !important;
+    color: white !important;
+    border: 1px solid #64748b !important;
+}
+
+/* Tableaux */
+body.dark table,
+body.dark tr,
+body.dark td {
+    background-color: #1e293b !important;
+    color: #f9fafb !important;
+}
+
+body.dark th {
+    background-color: #0f172a !important;
+    color: white !important;
+}
+
+body.dark td {
+    border-color: #475569 !important;
+}
+
+/* Barre latérale */
+body.dark .sidebar {
+    background-color: #0b1425 !important;
+    color: white !important;
+}
+
+/* Liens */
+body.dark a {
+    color: #f5d48b;
+}

@@ -153,3 +153,112 @@ header p {
     max-height: 260px;
 }
 
+.select-langue {
+    position: absolute;
+    top: 0px;
+    right: 25px;
+    z-index: 1000;
+
+    padding: 10px 16px;
+    background-color: #172b4d;
+    color: white;
+
+    border: 1px solid #f5d48b;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+.select-langue:hover {
+    background-color: #30476b;
+    transform: translateY(-2px);
+}
+
+.select-langue option {
+    background-color: white;
+    color: #172b4d;
+}
+
+
+body.dark {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+/* Tous les éléments principaux */
+body.dark main,
+body.dark section,
+body.dark .main,
+body.dark .content,
+body.dark .contenu,
+body.dark .dashboard,
+body.dark .container {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+/* Cadres et cartes */
+body.dark .card,
+body.dark .stat-card,
+body.dark .formulaire,
+body.dark .form-container,
+body.dark .table-container,
+body.dark .box,
+body.dark .cadre {
+    background-color: #1e293b !important;
+    color: #f9fafb !important;
+    border-color: #475569 !important;
+}
+
+/* Titres et textes */
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark p,
+body.dark label,
+body.dark span {
+    color: #f9fafb !important;
+}
+
+/* Champs de saisie */
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background-color: #263449 !important;
+    color: white !important;
+    border: 1px solid #64748b !important;
+}
+
+/* Tableaux */
+body.dark table,
+body.dark tr,
+body.dark td {
+    background-color: #1e293b !important;
+    color: #f9fafb !important;
+}
+
+body.dark th {
+    background-color: #0f172a !important;
+    color: white !important;
+}
+
+body.dark td {
+    border-color: #475569 !important;
+}
+
+/* Barre latérale */
+body.dark .sidebar {
+    background-color: #0b1425 !important;
+    color: white !important;
+}
+
+/* Liens */
+body.dark a {
+    color: #f5d48b;
+}

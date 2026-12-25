@@ -1,53 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>BookNest - Connexion</title>
+
     <link rel="stylesheet" href="index.css">
+
+    <script src="langue.js" defer></script>
+    <script src="theme.js" defer></script>
+    <script src="index.js" defer></script>
 </head>
+
 <body>
+
+    <!-- Sélecteur de langue -->
+    <select id="selectLangue" class="select-langue">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ar">🇲🇦 العربية</option>
+    </select>
+
     <div class="banniere">
 
-    <img src="img.jpeg" alt="Bibliothèque">
+        <img src="img.jpeg"
+             alt="BookNest Library"
+             class="banner-image">
 
-    <div class="connexion">
-        
-        <h2>Connexion</h2>
+        <div class="connexion">
 
-        <p>Bienvenue dans votre espace bibliothèque</p>
+            <h2 data-texte="connexion">Connexion</h2>
 
-       <form action="dashboard.html" method="get">
+            <p data-texte="bienvenue">
+                Bienvenue dans votre espace bibliothèque
+            </p>
 
-    <label>Nom d'utilisateur</label><br>
-    <input type="text" placeholder="Entrez votre nom"
-           id="nomUtilisateur" required>
+            <!-- Bouton mode sombre -->
+            <button type="button" id="darkMode" class="btn">
+                🌙 Mode sombre
+            </button>
+            
 
-    <br><br>
+            <!-- Formulaire de connexion -->
+            <form action="dashboard.html" method="get" id="loginForm">
 
-    <label>Mot de passe</label><br>
-    <input type="password" placeholder="Entrez votre mot de passe"
-           id="motDePasse" required>
+                <label for="nomUtilisateur"
+                       data-texte="nomUtilisateur">
+                    Nom d'utilisateur
+                </label>
 
-    <br><br>
+                <input type="text"
+                       id="nomUtilisateur"
+                       data-placeholder="placeholderNom"
+                       placeholder="Entrez votre nom"
+                       required>
 
-    <button type="submit" class="btn">
-        Se connecter
-    </button>
+                <label for="motDePasse"
+                       data-texte="motDePasse">
+                    Mot de passe
+                </label>
 
-</form>
+                <input type="password"
+                       id="motDePasse"
+                       data-placeholder="placeholderMdp"
+                       placeholder="Entrez votre mot de passe"
+                       required>
 
-        <p>Vous n'avez pas de compte ?
-            <a href="inscription.html">S'inscrire</a>
-        </p>
+                <button type="submit"
+                        class="btn"
+                        data-texte="connecter">
+                    Se connecter
+                </button>
+
+            </form>
+            
+
+
+            <!-- Accès sans connexion -->
+            <button type="button"
+                    id="visiteur"
+                    class="btn">
+                Entrer sans connexion
+            </button><br>
+<!--
+<p class="info-connexion">
+    Connexion Administrateur : admin@app.com / admin123
+</p>
+-->
+
+            <!-- Lien inscription -->
+            <p class="inscription-link">
+
+                <span data-texte="pasCompte">
+                    Vous n'avez pas de compte ?
+                </span>
+
+                <a href="inscription.html"
+                   data-texte="inscrire">
+                    S'inscrire
+                </a>
+
+            </p>
+
+        </div>
+
     </div>
 
-</div>
     <script>
+        const btnTheme = document.getElementById("darkMode");
 
+function appliquerTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
 
+    if (btnTheme) {
+        btnTheme.textContent = theme === "dark" ? "☀️ Mode clair" : "🌙 Mode sombre";
+    }
+}
 
+// Appliquer le thème enregistré (clair par défaut)
+appliquerTheme(localStorage.getItem("theme") || "light");
 
+// Changer de thème au clic
+if (btnTheme) {
+    btnTheme.addEventListener("click", function () {
+        const actuel = document.documentElement.getAttribute("data-theme");
+        appliquerTheme(actuel === "dark" ? "light" : "dark");
+    });
+}
     </script>
+
 </body>
 </html>

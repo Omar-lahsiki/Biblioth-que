@@ -3,103 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Library Manager - Dashboard</title>
+    <title>BookNest - Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">
+    <script src="langue.js" defer></script>
+     <script src="theme.js" defer></script>
 </head>
 
 <body>
 
-    <aside class="sidebar">
-        <h2>Library Manager</h2>
 
-        <nav>
-            <a class="active" href="dashboard.html">Dashboard</a>
-            <a href="livres.html">Livres</a>
-            <a href="auteurs.html">Auteurs</a>
-            <a href="categories.html">Catégories</a>
-            <a href="adherents.html">Adhérents</a>
-            <a href="emprunts.html">Emprunts</a>
-        </nav>
 
-        <div class="sidebar-bottom">
-            <a href="index.html">Déconnexion</a>
+<!-- Sélecteur de langue -->
+<select id="selectLangue" class="select-langue">    
+    <option value="fr">🇫🇷 Français</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="es">🇪🇸 Español</option>
+    <option value="ar">🇸🇦 العربية</option>
+</select>
+
+<aside class="sidebar">
+
+    <h2>▤ BookNest</h2>
+
+    <nav>
+        <a class="active" href="dashboard.html" data-texte="dashboard">Dashboard</a>
+
+        <a href="categories.html" data-texte="categories">Catégories</a>
+        <a href="adherents.html" data-texte="adherents">Adhérents</a>
+        <a href="livres.html" data-texte="livres">Livres</a>
+        <a href="auteurs.html" data-texte="auteurs">Auteurs</a>
+        <a href="emprunts.html" data-texte="emprunts">Emprunts</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="index.html" data-texte="deconnexion">Déconnexion</a>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <h1 data-texte="dashboard">Dashboard</h1>
+            <p data-texte="bienvenueDashboard">Bienvenue dans votre bibliothèque !</p>
         </div>
-    </aside>
 
-    <main class="main-content">
+        <div class="admin" data-texte="administrateur">Administrateur</div>
+    </header>
 
-        <header>
-            <div>
-                <h1>Dashboard</h1>
-                <p>Bienvenue dans votre bibliothèque !</p>
+    <h2 class="section-title" data-texte="vueGenerale">Vue générale</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>📚</span>
+            <h3 data-texte="totalLivres">Total des livres</h3>
+            <p>120</p>
+        </div>
+
+        <div class="stat-card">
+            <span>✍️</span>
+            <h3 data-texte="auteurs">Auteurs</h3>
+            <p>45</p>
+        </div>
+
+        <div class="stat-card">
+            <span>📂</span>
+            <h3 data-texte="categories">Catégories</h3>
+            <p>8</p>
+        </div>
+
+        <div class="stat-card">
+            <span>👥</span>
+            <h3 data-texte="adherents">Adhérents</h3>
+            <p>230</p>
+        </div>
+
+        <div class="stat-card">
+            <span>📖</span>
+            <h3 data-texte="emprunts">Emprunts</h3>
+            <p>320</p>
+        </div>
+
+        <div class="stat-card">
+            <span>⏳</span>
+            <h3 data-texte="enRetard">En retard</h3>
+            <p>12</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title" data-texte="statistiques">Statistiques</h2>
+
+    <section class="charts">
+
+        <div class="chart-box">
+            <h3 data-texte="livresParCategorie">Livres par catégorie</h3>
+
+            <div class="chart-placeholder" data-texte="graphiqueJavaScript">
+                Le graphique sera ajouté avec JavaScript.
             </div>
+        </div>
 
-            <div class="admin">
-                <span>Administrateur</span>
+        <div class="chart-box">
+            <h3 data-texte="empruntsParMois">Emprunts par mois</h3>
+
+            <div class="chart-placeholder" data-texte="graphiqueJavaScript">
+                Le graphique sera ajouté avec JavaScript.
             </div>
-        </header>
+        </div>
 
-        <h2 class="section-title">Vue générale</h2>
+    </section>
 
-        <section class="stats">
+</main>
+ <script>
+        const btnTheme = document.getElementById("darkMode");
 
-            <div class="stat-card">
-                <span>📚</span>
-                <h3>Total des livres</h3>
-                <p>120</p>
-            </div>
+function appliquerTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
 
-            <div class="stat-card">
-                <span>✍️</span>
-                <h3>Auteurs</h3>
-                <p>45</p>
-            </div>
+    if (btnTheme) {
+        btnTheme.textContent = theme === "dark" ? "☀️ Mode clair" : "🌙 Mode sombre";
+    }
+}
 
-            <div class="stat-card">
-                <span>📂</span>
-                <h3>Catégories</h3>
-                <p>8</p>
-            </div>
+// Appliquer le thème enregistré (clair par défaut)
+appliquerTheme(localStorage.getItem("theme") || "light");
 
-            <div class="stat-card">
-                <span>👥</span>
-                <h3>Adhérents</h3>
-                <p>230</p>
-            </div>
-
-            <div class="stat-card">
-                <span>📖</span>
-                <h3>Emprunts</h3>
-                <p>320</p>
-            </div>
-
-            <div class="stat-card">
-                <span>⏳</span>
-                <h3>En retard</h3>
-                <p>12</p>
-            </div>
-
-        </section>
-
-        <h2 class="section-title">Statistiques</h2>
-
-        <section class="charts">
-
-            <div class="chart-box">
-                <h3>Livres par catégorie</h3>
-                <canvas id="categoryChart"></canvas>
-            </div>
-
-            <div class="chart-box">
-                <h3>Emprunts par mois</h3>
-                <canvas id="loanChart"></canvas>
-            </div>
-
-        </section>
-
-    </main>
-
-    
+// Changer de thème au clic
+if (btnTheme) {
+    btnTheme.addEventListener("click", function () {
+        const actuel = document.documentElement.getAttribute("data-theme");
+        appliquerTheme(actuel === "dark" ? "light" : "dark");
+    });
+}
+    </script>
 
 </body>
 </html>
