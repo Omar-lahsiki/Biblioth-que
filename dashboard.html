@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookNest - Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
     <script src="langue.js" defer></script>
-     <script src="theme.js" defer></script>
+    <script src="dashboard.js" defer></script>
+    <script src="theme.js" defer></script>
 </head>
 
 <body>
 
-
-
 <!-- Sélecteur de langue -->
-<select id="selectLangue" class="select-langue">    
+<select id="selectLangue" class="select-langue">
     <option value="fr">🇫🇷 Français</option>
     <option value="en">🇬🇧 English</option>
     <option value="es">🇪🇸 Español</option>
@@ -27,7 +27,6 @@
 
     <nav>
         <a class="active" href="dashboard.html" data-texte="dashboard">Dashboard</a>
-
         <a href="categories.html" data-texte="categories">Catégories</a>
         <a href="adherents.html" data-texte="adherents">Adhérents</a>
         <a href="livres.html" data-texte="livres">Livres</a>
@@ -59,87 +58,88 @@
         <div class="stat-card">
             <span>📚</span>
             <h3 data-texte="totalLivres">Total des livres</h3>
-            <p>120</p>
+            <p id="totalLivres">0</p>
         </div>
 
         <div class="stat-card">
             <span>✍️</span>
             <h3 data-texte="auteurs">Auteurs</h3>
-            <p>45</p>
+            <p id="totalAuteurs">0</p>
         </div>
 
         <div class="stat-card">
             <span>📂</span>
             <h3 data-texte="categories">Catégories</h3>
-            <p>8</p>
+            <p id="totalCategories">0</p>
         </div>
 
         <div class="stat-card">
             <span>👥</span>
             <h3 data-texte="adherents">Adhérents</h3>
-            <p>230</p>
+            <p id="totalAdherents">0</p>
         </div>
 
         <div class="stat-card">
             <span>📖</span>
             <h3 data-texte="emprunts">Emprunts</h3>
-            <p>320</p>
+            <p id="totalEmprunts">0</p>
         </div>
 
         <div class="stat-card">
             <span>⏳</span>
             <h3 data-texte="enRetard">En retard</h3>
-            <p>12</p>
+            <p id="totalRetards">0</p>
         </div>
 
     </section>
 
     <h2 class="section-title" data-texte="statistiques">Statistiques</h2>
 
-    <section class="charts">
+    <section class="charts" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
 
         <div class="chart-box">
             <h3 data-texte="livresParCategorie">Livres par catégorie</h3>
 
-            <div class="chart-placeholder" data-texte="graphiqueJavaScript">
-                Le graphique sera ajouté avec JavaScript.
+            <div style="height: 240px;">
+                <canvas id="graphiqueCategories"></canvas>
             </div>
         </div>
 
         <div class="chart-box">
             <h3 data-texte="empruntsParMois">Emprunts par mois</h3>
 
-            <div class="chart-placeholder" data-texte="graphiqueJavaScript">
-                Le graphique sera ajouté avec JavaScript.
+            <div style="height: 240px;">
+                <canvas id="graphiqueEmprunts"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            <h3>Évolution des emprunts</h3>
+
+            <div style="height: 240px;">
+                <canvas id="graphiqueEvolution"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            <h3>Disponibilité des livres</h3>
+
+            <div style="height: 240px;">
+                <canvas id="graphiqueDisponibilite"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            <h3>Durée des emprunts</h3>
+
+            <div style="height: 240px;">
+                <canvas id="graphiqueDurees"></canvas>
             </div>
         </div>
 
     </section>
 
 </main>
- <script>
-        const btnTheme = document.getElementById("darkMode");
-
-function appliquerTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-
-    if (btnTheme) {
-        btnTheme.textContent = theme === "dark" ? "☀️ Mode clair" : "🌙 Mode sombre";
-    }
-}
-
-// Appliquer le thème enregistré (clair par défaut)
-appliquerTheme(localStorage.getItem("theme") || "light");
-
-// Changer de thème au clic
-if (btnTheme) {
-    btnTheme.addEventListener("click", function () {
-        const actuel = document.documentElement.getAttribute("data-theme");
-        appliquerTheme(actuel === "dark" ? "light" : "dark");
-    });
-}
-    </script>
 
 </body>
 </html>

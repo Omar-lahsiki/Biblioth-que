@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +11,7 @@
 
     <script src="langue.js" defer></script>
     <script src="auteurs.js" defer></script>
-     <script src="theme.js" defer></script>
+    <script src="theme.js" defer></script>
 </head>
 
 <body>
@@ -23,10 +24,6 @@
         <option value="ar">🇲🇦 العربية</option>
     </select>
 
-    <img src="c:\Users\ADMIN\Downloads\BookNest Library Banner (1).png"
-         class="dashboard-background"
-         alt="Arrière-plan BookNest">
-
     <!-- Menu latéral -->
     <aside class="sidebar">
 
@@ -34,15 +31,10 @@
 
         <nav>
             <a class="active" href="dashboard.html" data-texte="dashboard">Dashboard</a>
-
             <a href="categories.html" data-texte="categories">Catégories</a>
-
             <a href="adherents.html" data-texte="adherents">Adhérents</a>
-
             <a href="livres.html" data-texte="livres">Livres</a>
-
             <a href="auteurs.html" data-texte="auteurs">Auteurs</a>
-
             <a href="emprunts.html" data-texte="emprunts">Emprunts</a>
         </nav>
 
@@ -83,7 +75,6 @@
 
                         <input type="text"
                                id="nomAuteur"
-                               data-placeholder="placeholderNomAuteur"
                                placeholder="Nom de l'auteur"
                                required>
                     </div>
@@ -93,26 +84,27 @@
 
                         <input type="text"
                                id="prenomAuteur"
-                               data-placeholder="placeholderPrenomAuteur"
                                placeholder="Prénom de l'auteur"
                                required>
                     </div>
 
                     <div class="form-group">
-                        <label for="nationalite" data-texte="nationalite">Nationalité</label>
+                        <label for="nationaliteAuteur" data-texte="nationalite">
+                            Nationalité
+                        </label>
 
                         <input type="text"
-                               id="nationalite"
-                               data-placeholder="placeholderNationalite"
-                               placeholder="Nationalité">
+                               id="nationaliteAuteur"
+                               placeholder="Nationalité"
+                               required>
                     </div>
 
                     <div class="form-group">
-                        <label for="naissance" data-texte="dateNaissance">
+                        <label for="naissanceAuteur" data-texte="dateNaissance">
                             Date de naissance
                         </label>
 
-                        <input type="date" id="naissance">
+                        <input type="date" id="naissanceAuteur" required>
                     </div>
 
                 </div>
@@ -126,6 +118,7 @@
                 </button>
 
             </form>
+
         </section>
 
         <!-- Liste des auteurs -->
@@ -136,7 +129,7 @@
                 <h2 data-texte="listeAuteurs">Liste des auteurs</h2>
 
                 <input type="search"
-                       data-placeholder="rechercherAuteur"
+                       id="rechercheAuteur"
                        placeholder="Rechercher un auteur...">
 
             </div>
@@ -156,39 +149,14 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>A001</td>
-                            <td>Saint-Exupéry</td>
-                            <td>Antoine</td>
-                            <td data-texte="francaise">Française</td>
-                            <td>29/06/1900</td>
-                            <td>
-                                <button class="action-btn" data-texte="modifier">
-                                    Modifier
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>A002</td>
-                            <td>Hugo</td>
-                            <td>Victor</td>
-                            <td data-texte="francaise">Française</td>
-                            <td>26/02/1802</td>
-                            <td>
-                                <button class="action-btn" data-texte="modifier">
-                                    Modifier
-                                </button>
-                            </td>
-                        </tr>
-
+                    <!-- Le JavaScript ajoutera les auteurs ici -->
+                    <tbody id="listeAuteursTableau">
                     </tbody>
 
                 </table>
 
             </div>
+
         </section>
 
     </main>

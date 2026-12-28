@@ -10,7 +10,7 @@
 
     <script src="langue.js" defer></script>
     <script src="emprunts.js" defer></script>
-     <script src="theme.js" defer></script>
+    <script src="theme.js" defer></script>
 </head>
 
 <body>
@@ -23,9 +23,7 @@
         <option value="ar">🇲🇦 العربية</option>
     </select>
 
-    <img src="c:\Users\ADMIN\Downloads\BookNest Library Banner (1).png"
-         class="dashboard-background"
-         alt="Arrière-plan BookNest">
+  
 
     <!-- Menu latéral -->
     <aside class="sidebar">
@@ -77,37 +75,27 @@
 
                 <div class="form-grid">
 
-                    <div class="form-group">
-
-                        <label for="livreEmprunt" data-texte="livre">
+                     <div class="form-group">
+                        <label for="titre" data-texte="titreLivre">
                             Livre
                         </label>
 
-                        <select id="livreEmprunt" required>
-                            <option value="" data-texte="choisirLivre">
-                                Choisir un livre
-                            </option>
-                            <option>Le Petit Prince</option>
-                            <option>Les Misérables</option>
-                        </select>
-
+                        <input
+                        type="text " id="livreEmprunt" data-texte="livre" placeholder="Entrez le livre "
+                            required>
                     </div>
-
-                    <div class="form-group">
-
+  <div class="form-group">
                         <label for="adherentEmprunt" data-texte="adherent">
-                            Adhérent
+                            Livre
                         </label>
 
-                        <select id="adherentEmprunt" required>
-                            <option value="" data-texte="choisirAdherent">
-                                Choisir un adhérent
-                            </option>
-                            <option>Sarah Martin</option>
-                            <option>Youssef Benali</option>
-                        </select>
-
+                        <input
+                        type="text " id="adherentEmprunt" data-texte="choisirAdherent" placeholder="Entrez l'adhérent"
+                            required>
                     </div>
+
+
+                   
 
                     <div class="form-group">
 
@@ -136,9 +124,9 @@
                         </label>
 
                         <select id="statutEmprunt">
-                            <option data-texte="enCours">En cours</option>
-                            <option data-texte="retourne">Retourné</option>
-                            <option data-texte="enRetard">En retard</option>
+                            <option value="En cours" data-texte="enCours">En cours</option>
+                            <option value="Retourné" data-texte="retourne">Retourné</option>
+                            <option value="En retard" data-texte="enRetard">En retard</option>
                         </select>
 
                     </div>
@@ -154,6 +142,7 @@
                 </button>
 
             </form>
+
         </section>
 
         <!-- Liste des emprunts -->
@@ -166,6 +155,7 @@
                 </h2>
 
                 <input type="search"
+                       id="rechercheEmprunt"
                        data-placeholder="rechercherEmprunt"
                        placeholder="Rechercher un emprunt...">
 
@@ -187,46 +177,15 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>E001</td>
-                            <td>Le Petit Prince</td>
-                            <td>Sarah Martin</td>
-                            <td>10/12/2026</td>
-                            <td>24/12/2026</td>
-                            <td>
-                                <span class="status warning" data-texte="enCours">
-                                    En cours
-                                </span>
-                            </td>
-                            <td>
-                                <button class="action-btn" data-texte="modifier">
-                                    Modifier
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>E002</td>
-                            <td>Les Misérables</td>
-                            <td>Youssef Benali</td>
-                            <td>01/12/2026</td>
-                            <td>15/12/2026</td>
-                            <td>
-                                <span class="status danger" data-texte="enRetard">
-                                    En retard
-                                </span>
-                            </td>
-                            <td>
-                                <button class="action-btn" data-texte="modifier">
-                                    Modifier
-                                </button>
-                            </td>
-                        </tr>
-
-                    </tbody>
+                    <tbody id="listeEmpruntsTableau"></tbody>
 
                 </table>
 
-            </div
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

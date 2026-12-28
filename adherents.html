@@ -11,7 +11,7 @@
 
     <script src="langue.js" defer></script>
     <script src="adherents.js" defer></script>
-     <script src="theme.js" defer></script>
+    <script src="theme.js" defer></script>
 </head>
 
 <body>
@@ -35,15 +35,10 @@
 
         <nav>
             <a href="dashboard.html" data-texte="dashboard">Dashboard</a>
-
             <a href="categories.html" data-texte="categories">Catégories</a>
-
             <a href="adherents.html" data-texte="adherents">Adhérents</a>
-
             <a href="livres.html" data-texte="livres">Livres</a>
-
             <a href="auteurs.html" data-texte="auteurs">Auteurs</a>
-
             <a href="emprunts.html" data-texte="emprunts">Emprunts</a>
         </nav>
 
@@ -58,99 +53,52 @@
 
         <header>
             <div>
-
-                <h1 data-texte="gestionAdherents">
-                    Gestion des adhérents
-                </h1>
-
+                <h1 data-texte="gestionAdherents">Gestion des adhérents</h1>
                 <p data-texte="descriptionAdherents">
                     Gérez les membres inscrits dans votre bibliothèque.
                 </p>
-
             </div>
 
-            <div class="admin" data-texte="administrateur">
-                Administrateur
-            </div>
+            <div class="admin" data-texte="administrateur">Administrateur</div>
         </header>
 
         <!-- Formulaire d'ajout -->
         <section class="panel">
 
-            <h2 data-texte="ajouterAdherent">
-                Ajouter un adhérent
-            </h2>
+            <h2 data-texte="ajouterAdherent">Ajouter un adhérent</h2>
 
             <form id="adherentForm">
 
                 <div class="form-grid">
 
                     <div class="form-group">
-
-                        <label for="nomAdherent" data-texte="nom">
-                            Nom
-                        </label>
-
-                        <input type="text"
-                               id="nomAdherent"
-                               data-placeholder="nom"
-                               placeholder="Nom"
-                               required>
-
+                        <label for="nomAdherent" data-texte="nom">Nom</label>
+                        <input type="text" id="nomAdherent"
+                               data-placeholder="nom" placeholder="Nom" required>
                     </div>
 
                     <div class="form-group">
-
-                        <label for="prenomAdherent" data-texte="prenom">
-                            Prénom
-                        </label>
-
-                        <input type="text"
-                               id="prenomAdherent"
-                               data-placeholder="prenom"
-                               placeholder="Prénom"
-                               required>
-
+                        <label for="prenomAdherent" data-texte="prenom">Prénom</label>
+                        <input type="text" id="prenomAdherent"
+                               data-placeholder="prenom" placeholder="Prénom" required>
                     </div>
 
                     <div class="form-group">
-
-                        <label for="emailAdherent" data-texte="email">
-                            Email
-                        </label>
-
-                        <input type="email"
-                               id="emailAdherent"
-                               data-placeholder="placeholderEmail"
-                               placeholder="Adresse email"
-                               required>
-
+                        <label for="emailAdherent" data-texte="email">Email</label>
+                        <input type="email" id="emailAdherent"
+                               data-placeholder="placeholderEmail" placeholder="Adresse email" required>
                     </div>
 
                     <div class="form-group">
-
-                        <label for="telAdherent" data-texte="telephone">
-                            Téléphone
-                        </label>
-
-                        <input type="tel"
-                               id="telAdherent"
-                               data-placeholder="telephone"
-                               placeholder="Téléphone">
-
+                        <label for="telAdherent" data-texte="telephone">Téléphone</label>
+                        <input type="tel" id="telAdherent"
+                               data-placeholder="telephone" placeholder="Téléphone">
                     </div>
 
                     <div class="form-group">
-
-                        <label for="adresseAdherent" data-texte="adresse">
-                            Adresse
-                        </label>
-
-                        <input type="text"
-                               id="adresseAdherent"
-                               data-placeholder="adresse"
-                               placeholder="Adresse">
-
+                        <label for="adresseAdherent" data-texte="adresse">Adresse</label>
+                        <input type="text" id="adresseAdherent"
+                               data-placeholder="adresse" placeholder="Adresse">
                     </div>
 
                 </div>
@@ -172,11 +120,10 @@
 
             <div class="toolbar">
 
-                <h2 data-texte="listeAdherents">
-                    Liste des adhérents
-                </h2>
+                <h2 data-texte="listeAdherents">Liste des adhérents</h2>
 
                 <input type="search"
+                       id="rechercheAdherent"
                        data-placeholder="rechercherAdherent"
                        placeholder="Rechercher un adhérent...">
 
@@ -193,39 +140,12 @@
                             <th data-texte="prenom">Prénom</th>
                             <th data-texte="email">Email</th>
                             <th data-texte="telephone">Téléphone</th>
-                            <th data-texte="actions">Actions</th>
+                            <th data-texte="adresse">Adresse</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>AD001</td>
-                            <td>Martin</td>
-                            <td>Sarah</td>
-                            <td>sarah@email.com</td>
-                            <td>0600000000</td>
-                            <td>
-                                <button class="action-btn" data-texte="modifier">
-                                    Modifier
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>AD002</td>
-                            <td>Benali</td>
-                            <td>Youssef</td>
-                            <td>youssef@email.com</td>
-                            <td>0611111111</td>
-                            <td>
-                                <button class="action-btn" data-texte="modifier">
-                                    Modifier
-                                </button>
-                            </td>
-                        </tr>
-
-                    </tbody>
+                    <tbody id="listeAdherentsTableau"></tbody>
 
                 </table>
 
