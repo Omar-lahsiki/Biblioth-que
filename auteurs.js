@@ -1,7 +1,3 @@
-/* ============================= */
-/* 1. Récupérer les éléments HTML */
-/* ============================= */
-
 const form = document.getElementById("auteurForm");
 
 const nom = document.getElementById("nomAuteur");
